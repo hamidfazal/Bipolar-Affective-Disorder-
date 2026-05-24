@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bipolar Affective Disorder — Comprehensive Clinical Review | Dr. Hamid Fazal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a5f; --primary-light: #2c5282; --accent: #c53030; --accent-light: #e53e3e;
+            --gold: #d69e2e; --success: #276749; --warning: #c05621; --bg: #f7fafc; --card: #ffffff;
+            --text: #2d3748; --text-light: #718096; --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(30, 58, 95, 0.95); backdrop-filter: blur(10px);
+            padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: var(--shadow);
+        }
+        .nav-brand { color: white; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: white; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; }
+        .hero {
+            margin-top: 60px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white; padding: 4rem 2rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 30px 30px;
+            opacity: 0.5;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+        .hero-subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2.5rem; font-weight: 300; }
+        .author-card {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px;
+            padding: 2rem; display: inline-flex; align-items: center; gap: 2rem;
+            border: 1px solid rgba(255,255,255,0.2); max-width: 700px; text-align: left;
+        }
+        .author-img-main { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,0.3); flex-shrink: 0; }
+        .author-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .author-info p { font-size: 0.9rem; opacity: 0.85; line-height: 1.6; }
+        .author-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+        .tag { background: rgba(255,255,255,0.2); padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .progress-container { position: fixed; top: 56px; left: 0; width: 100%; height: 4px; z-index: 999; background: rgba(255,255,255,0.1); }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent-light)); width: 0%; transition: width 0.1s; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .section-card {
+            background: var(--card); border-radius: 16px; padding: 2.5rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow); border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .section-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+        .section-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white; }
+        .section-title { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin: 1.5rem 0 0.75rem; }
+        p { margin-bottom: 1rem; color: var(--text); }
+        ul { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; }
+        .highlight-box {
+            background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%); border-left: 4px solid var(--primary-light);
+            padding: 1.25rem; border-radius: 0 12px 12px 0; margin: 1.5rem 0;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fffaf0 100%); border-left: 4px solid var(--accent);
+            padding: 1.25rem; border-radius: 0 12px 12px 0; margin: 1.5rem 0;
+        }
+        .success-box {
+            background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%); border-left: 4px solid var(--success);
+            padding: 1.25rem; border-radius: 0 12px 12px 0; margin: 1.5rem 0;
+        }
+        .gold-box {
+            background: linear-gradient(135deg, #fffff0 0%, #fffaf0 100%); border-left: 4px solid var(--gold);
+            padding: 1.25rem; border-radius: 0 12px 12px 0; margin: 1.5rem 0;
+        }
+        .box-title { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 12px; box-shadow: var(--shadow); }
+        table { width: 100%; border-collapse: collapse; background: white; font-size: 0.9rem; }
+        th { background: var(--primary); color: white; padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--border); }
+        tr:hover td { background: #f7fafc; }
+        tr:last-child td { border-bottom: none; }
+        .mnemonic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+        .mnemonic-item {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white;
+            padding: 1rem; border-radius: 12px; text-align: center; transition: transform 0.2s;
+        }
+        .mnemonic-item:hover { transform: scale(1.05); }
+        .mnemonic-letter { font-size: 1.5rem; font-weight: 800; display: block; margin-bottom: 0.25rem; }
+        .mnemonic-text { font-size: 0.8rem; font-weight: 500; }
+        .accordion { margin: 1rem 0; }
+        .accordion-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 0.5rem; overflow: hidden; }
+        .accordion-header {
+            background: #f7fafc; padding: 1rem 1.25rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; color: var(--primary); transition: background 0.2s;
+        }
+        .accordion-header:hover { background: #edf2f7; }
+        .accordion-header.active { background: var(--primary); color: white; }
+        .accordion-icon { transition: transform 0.3s; font-size: 0.8rem; }
+        .accordion-header.active .accordion-icon { transform: rotate(180deg); }
+        .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: white; }
+        .accordion-body-content { padding: 1.25rem; }
+        .pearl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .pearl-card {
+            background: white; border-radius: 12px; padding: 1.25rem; border: 2px solid var(--border);
+            transition: all 0.2s; position: relative; overflow: hidden;
+        }
+        .pearl-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gold); }
+        .pearl-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .pearl-number { font-size: 2rem; font-weight: 800; color: var(--gold); opacity: 0.3; line-height: 1; margin-bottom: 0.5rem; }
+        .pearl-title { font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .pearl-text { font-size: 0.9rem; color: var(--text-light); }
+        .drug-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .drug-card {
+            background: white; border-radius: 12px; padding: 1.25rem; border: 1px solid var(--border);
+            box-shadow: var(--shadow); transition: all 0.2s;
+        }
+        .drug-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .drug-name { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .drug-badge { font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 10px; font-weight: 700; text-transform: uppercase; }
+        .badge-gold { background: #fef3c7; color: #92400e; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+        .drug-list { list-style: none; margin: 0; font-size: 0.85rem; color: var(--text-light); }
+        .drug-list li { padding: 0.25rem 0; border-bottom: 1px solid var(--border); }
+        .drug-list li:last-child { border-bottom: none; }
+        .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .compare-col { background: white; border-radius: 12px; padding: 1.25rem; border: 2px solid var(--border); }
+        .compare-col.bipolar { border-color: var(--primary); }
+        .compare-col.other { border-color: var(--text-light); }
+        .compare-header { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid; }
+        .compare-col.bipolar .compare-header { color: var(--primary); border-color: var(--primary); }
+        .compare-col.other .compare-header { color: var(--text-light); border-color: var(--text-light); }
+        .compare-list { list-style: none; margin: 0; font-size: 0.85rem; }
+        .compare-list li { padding: 0.35rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .compare-list li::before { content: '•'; font-weight: 700; }
+        .compare-col.bipolar .compare-list li::before { color: var(--primary); }
+        .compare-col.other .compare-list li::before { color: var(--text-light); }
+        .footer {
+            background: var(--primary); color: white; padding: 3rem 2rem; text-align: center; margin-top: 3rem;
+        }
+        .footer-content { max-width: 600px; margin: 0 auto; }
+        .footer h3 { color: white; font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .footer p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .scroll-top {
+            position: fixed; bottom: 2rem; right: 2rem; width: 48px; height: 48px;
+            background: var(--primary); color: white; border: none; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; box-shadow: var(--shadow-lg); opacity: 0; transition: opacity 0.3s, transform 0.2s;
+            z-index: 999;
+        }
+        .scroll-top.visible { opacity: 1; }
+        .scroll-top:hover { transform: translateY(-3px); background: var(--primary-light); }
+
+        /* Photo Gallery Styles */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .photo-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+        .photo-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .photo-card:hover img {
+            transform: scale(1.08);
+        }
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(30,58,95,0.9), transparent);
+            padding: 1.5rem 1rem 1rem;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .photo-card:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .lightbox-caption {
+            color: rgba(255,255,255,0.8);
+            margin-top: 1rem;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 1.6rem; }
+            .author-card { flex-direction: column; text-align: center; }
+            .author-img-main { width: 100px; height: 100px; }
+            .container { padding: 1rem; }
+            .section-card { padding: 1.5rem; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .mnemonic-grid { grid-template-columns: repeat(2, 1fr); }
+            .photo-gallery { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .photo-gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand"><i class="fas fa-brain"></i> BPAD Clinical Review</div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#classification">Classification</a></li>
+            <li><a href="#clinical">Clinical</a></li>
+            <li><a href="#treatment">Treatment</a></li>
+            <li><a href="#pearls">Pearls</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1><i class="fas fa-brain"></i> Bipolar Affective Disorder</h1>
+            <p class="hero-subtitle">Comprehensive Clinical Teaching Review — From Pathophysiology to Practical Management</p>
+            <div class="author-card">
+                <img src="https://i.ibb.co/j9C8315B/IMG-20230818-WA0026.jpg" alt="Dr. Hamid Fazal" class="author-img-main">
+                <div class="author-info">
+                    <h3>Dr. Hamid Fazal</h3>
+                    <p>MBBS, MD (USA), PGD (Nutrition)</p>
+                    <p>Expert in Metabolic Diseases, Aging & Mental Health</p>
+                    <div class="author-tags">
+                        <span class="tag">Psychiatry</span>
+                        <span class="tag">Metabolic Medicine</span>
+                        <span class="tag">Clinical Educator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Photo Gallery Section -->
+        <section class="section-card" id="gallery">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--gold);"><i class="fas fa-images"></i></div>
+                <h2 class="section-title">Dr. Hamid Fazal — Clinical Practice</h2>
+            </div>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 1.5rem;">Click any image to view in full size</p>
+            <div class="photo-gallery">
+                <div class="photo-card" onclick="openLightbox(0)">
+                    <img src="https://i.ibb.co/j9C8315B/IMG-20230818-WA0026.jpg" alt="Dr. Hamid Fazal - Professional Portrait">
+                    <div class="photo-overlay">
+                        <i class="fas fa-user-md"></i> Professional Portrait
+                    </div>
+                </div>
+                <div class="photo-card" onclick="openLightbox(1)">
+                    <img src="https://i.ibb.co/mC79mWZs/IMG-20260406-WA0012.jpg" alt="Dr. Hamid Fazal - Clinical Consultation">
+                    <div class="photo-overlay">
+                        <i class="fas fa-stethoscope"></i> Clinical Consultation
+                    </div>
+                </div>
+                <div class="photo-card" onclick="openLightbox(2)">
+                    <img src="https://i.ibb.co/dwMqd4jY/IMG-20260406-WA0013.jpg" alt="Dr. Hamid Fazal - Patient Care">
+                    <div class="photo-overlay">
+                        <i class="fas fa-hand-holding-medical"></i> Patient Care
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="overview">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--primary);"><i class="fas fa-book-medical"></i></div>
+                <h2 class="section-title">Definition & Core Concept</h2>
+            </div>
+            <p><strong>Bipolar Disorder</strong> is a chronic episodic mood disorder characterized by pathological elevation of mood, energy, and activity (mania/hypomania), alternating with episodes of depression. Inter-episode recovery may be complete or incomplete.</p>
+            <div class="highlight-box">
+                <div class="box-title" style="color: var(--primary);">Core Concept</div>
+                <p>Bipolar disorder is fundamentally a <strong>disorder of mood regulation</strong> associated with circadian rhythm dysregulation, neurotransmitter imbalance, mitochondrial and inflammatory abnormalities, and strong genetic loading.</p>
+            </div>
+            <p>It is among the major causes of disability worldwide because onset is often early and recurrence is common.</p>
+        </section>
+
+        <section class="section-card" id="classification">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--primary-light);"><i class="fas fa-sitemap"></i></div>
+                <h2 class="section-title">Classification & Specifiers</h2>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-fire"></i> Bipolar I Disorder</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <p><strong>At least one manic episode</strong> plus or minus depressive episodes.</p>
+                            <ul>
+                                <li><strong>Mania definition:</strong> Greater than or equal to 1 week of elevated/irritable mood + increased energy/activity + functional impairment</li>
+                                <li>Often psychosis/hospitalization</li>
+                                <li>Depression is common but <strong>not required</strong> for diagnosis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-bolt"></i> Bipolar II Disorder</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <p><strong>At least one hypomanic episode AND at least one major depressive episode.</strong> No full mania.</p>
+                            <div class="warning-box">
+                                <p>These patients often present as <strong>"treatment-resistant depression."</strong> Always screen for history of hypomania.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-wave-square"></i> Cyclothymic Disorder</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <p>Chronic fluctuating <strong>subthreshold</strong> hypomanic and depressive symptoms for <strong>greater than or equal to 2 years</strong> duration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3><i class="fas fa-tags"></i> Important Specifiers</h3>
+            <div class="pearl-grid">
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-ghost"></i></div><div class="pearl-title">Psychotic Features</div><div class="pearl-text">Delusions or hallucinations during mood episodes</div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-blender"></i></div><div class="pearl-title">Mixed Features</div><div class="pearl-text">Simultaneous manic and depressive symptoms — <strong>high suicide risk</strong></div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-sync-alt"></i></div><div class="pearl-title">Rapid Cycling</div><div class="pearl-text">Greater than or equal to 4 mood episodes per year</div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-baby"></i></div><div class="pearl-title">Peripartum Onset</div><div class="pearl-text">Onset during pregnancy or within 4 weeks postpartum</div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-snowflake"></i></div><div class="pearl-title">Seasonal Pattern</div><div class="pearl-text">Regular temporal relationship between onset and particular time of year</div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-cat"></i></div><div class="pearl-title">Catatonia</div><div class="pearl-text">Catatonic features present during mood episodes</div></div>
+            </div>
+        </section>
+
+        <section class="section-card" id="epidemiology">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--success);"><i class="fas fa-chart-pie"></i></div>
+                <h2 class="section-title">Epidemiology & Neurobiology</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Parameter</th><th>Data</th></tr></thead>
+                    <tbody>
+                        <tr><td>Lifetime Prevalence (Bipolar I)</td><td>~1%</td></tr>
+                        <tr><td>Bipolar Spectrum</td><td>2–5%</td></tr>
+                        <tr><td>Usual Onset</td><td>Late adolescence to early adulthood</td></tr>
+                        <tr><td>Heritability</td><td>~70–85%</td></tr>
+                        <tr><td>First-degree Relative Risk</td><td>Markedly increased</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3><i class="fas fa-dna"></i> Genetics & Neurobiology</h3>
+            <div class="drug-grid">
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-dna"></i> Key Genes <span class="drug-badge badge-blue">Genetic</span></div>
+                    <ul class="drug-list">
+                        <li><strong>CACNA1C</strong> — Calcium channel subunit</li>
+                        <li><strong>ANK3</strong> — Ankyrin-G, neuronal stability</li>
+                        <li><strong>CLOCK genes</strong> — Circadian rhythm regulation</li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-bolt"></i> Neurotransmitters <span class="drug-badge badge-green">Biochemical</span></div>
+                    <ul class="drug-list">
+                        <li><strong>Dopamine up</strong> during mania</li>
+                        <li><strong>Glutamate</strong> abnormalities</li>
+                        <li><strong>GABA</strong> dysfunction</li>
+                        <li><strong>Serotonin</strong> abnormalities</li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-brain"></i> Neuroanatomy <span class="drug-badge badge-gold">Structural</span></div>
+                    <ul class="drug-list">
+                        <li>Amygdala changes</li>
+                        <li>Prefrontal cortex</li>
+                        <li>Anterior cingulate</li>
+                        <li>Limbic circuitry alterations</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="clinical">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--accent);"><i class="fas fa-stethoscope"></i></div>
+                <h2 class="section-title">Clinical Features</h2>
+            </div>
+            <h3><i class="fas fa-fire-alt"></i> MANIA — DIGFAST Mnemonic</h3>
+            <div class="mnemonic-grid">
+                <div class="mnemonic-item"><span class="mnemonic-letter">D</span><span class="mnemonic-text">Distractibility</span></div>
+                <div class="mnemonic-item"><span class="mnemonic-letter">I</span><span class="mnemonic-text">Indiscretion / Risky behavior</span></div>
+                <div class="mnemonic-item"><span class="mnemonic-letter">G</span><span class="mnemonic-text">Grandiosity</span></div>
+                <div class="mnemonic-item"><span class="mnemonic-letter">F</span><span class="mnemonic-text">Flight of ideas</span></div>
+                <div class="mnemonic-item"><span class="mnemonic-letter">A</span><span class="mnemonic-text">Activity increase</span></div>
+                <div class="mnemonic-item"><span class="mnemonic-letter">S</span><span class="mnemonic-text">Sleep decreased</span></div>
+                <div class="mnemonic-item"><span class="mnemonic-letter">T</span><span class="mnemonic-text">Talkative / Pressured speech</span></div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Domain</th><th>Features</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Mood</strong></td><td>Euphoric, irritable, expansive</td></tr>
+                        <tr><td><strong>Thought</strong></td><td>Grandiose delusions, racing thoughts, flight of ideas</td></tr>
+                        <tr><td><strong>Speech</strong></td><td>Pressured, loud, difficult to interrupt</td></tr>
+                        <tr><td><strong>Behavior</strong></td><td>Overspending, hypersexuality, reckless driving, aggression</td></tr>
+                        <tr><td><strong>Biological</strong></td><td>Decreased need for sleep</td></tr>
+                        <tr><td><strong>Psychosis</strong></td><td>Grandiose/religious delusions, auditory hallucinations (mood-congruent)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3><i class="fas fa-bolt"></i> Hypomania vs. Mania</h3>
+            <div class="compare-grid">
+                <div class="compare-col bipolar">
+                    <div class="compare-header">Hypomania</div>
+                    <ul class="compare-list">
+                        <li>Same symptoms but <strong>less severe</strong></li>
+                        <li>Duration <strong>greater than or equal to 4 days</strong></li>
+                        <li><strong>No marked</strong> functional impairment</li>
+                        <li><strong>No psychosis</strong></li>
+                        <li>Patients may <strong>initially enjoy</strong> it</li>
+                    </ul>
+                </div>
+                <div class="compare-col other">
+                    <div class="compare-header">Full Mania</div>
+                    <ul class="compare-list">
+                        <li>Severe symptoms</li>
+                        <li>Duration <strong>greater than or equal to 1 week</strong></li>
+                        <li><strong>Marked</strong> functional impairment</li>
+                        <li>May have <strong>psychosis</strong></li>
+                        <li>Often requires <strong>hospitalization</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <h3><i class="fas fa-cloud-rain"></i> Bipolar Depression</h3>
+            <p>Often <strong>clinically dominant</strong>. Features suggesting bipolar depression rather than unipolar:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Feature</th><th>Suggests Bipolarity</th></tr></thead>
+                    <tbody>
+                        <tr><td>Early onset</td><td><i class="fas fa-check" style="color: var(--success);"></i> Yes</td></tr>
+                        <tr><td>Recurrent episodes</td><td><i class="fas fa-check" style="color: var(--success);"></i> Yes</td></tr>
+                        <tr><td>Family history bipolar</td><td><i class="fas fa-check" style="color: var(--success);"></i> Yes</td></tr>
+                        <tr><td>Hypersomnia</td><td><i class="fas fa-check" style="color: var(--success);"></i> Common</td></tr>
+                        <tr><td>Hyperphagia</td><td><i class="fas fa-check" style="color: var(--success);"></i> Common</td></tr>
+                        <tr><td>Psychotic depression</td><td><i class="fas fa-check" style="color: var(--success);"></i> More common</td></tr>
+                        <tr><td>Antidepressant-induced mania</td><td><i class="fas fa-exclamation-triangle" style="color: var(--accent);"></i> Important clue</td></tr>
+                        <tr><td>Mixed symptoms</td><td><i class="fas fa-exclamation-triangle" style="color: var(--accent);"></i> Strong clue</td></tr>
+                        <tr><td>Postpartum episodes</td><td><i class="fas fa-exclamation-triangle" style="color: var(--accent);"></i> Important</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="warning-box">
+                <div class="box-title" style="color: var(--accent);"><i class="fas fa-exclamation-triangle"></i> Mixed Features — High Alert</div>
+                <p>Simultaneous manic and depressive symptoms (e.g., depressed mood + racing thoughts, suicidality + psychomotor activation). <strong>Very high suicide risk.</strong></p>
+            </div>
+            <div class="gold-box">
+                <div class="box-title" style="color: var(--warning);"><i class="fas fa-sync-alt"></i> Rapid Cycling</div>
+                <p><strong>Greater than or equal to 4 mood episodes/year.</strong> Associated with antidepressants, thyroid dysfunction, female sex. More difficult course.</p>
+            </div>
+        </section>
+
+        <section class="section-card" id="course">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--warning);"><i class="fas fa-heartbeat"></i></div>
+                <h2 class="section-title">Course, Prognosis & Risk</h2>
+            </div>
+            <h3><i class="fas fa-route"></i> Natural Course</h3>
+            <p>Usually <strong>recurrent, chronic, progressive without treatment.</strong> Typical pattern: Depression to hypomania/mania to euthymia.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+                    <tbody>
+                        <tr><td>Mania duration</td><td>Weeks to months</td></tr>
+                        <tr><td>Depression duration</td><td>Often longer than mania</td></tr>
+                        <tr><td>Inter-episode recovery</td><td>Variable (complete or incomplete)</td></tr>
+                        <tr><td>Cognitive dysfunction</td><td>May persist between episodes</td></tr>
+                        <tr><td>Occupational impairment</td><td>Common even between episodes</td></tr>
+                        <tr><td>Relationship instability</td><td>Common</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="warning-box">
+                <div class="box-title" style="color: var(--accent);"><i class="fas fa-skull-crossbones"></i> Suicide Risk</div>
+                <p>Lifetime suicide risk is <strong>markedly elevated.</strong> Attempts are especially common during <strong>mixed states</strong> and <strong>bipolar depression.</strong> This is one of the most critical aspects of management.</p>
+            </div>
+        </section>
+
+        <section class="section-card" id="differential">
+            <div class="section-header">
+                <div class="section-icon" style="background: #6b46c1;"><i class="fas fa-not-equal"></i></div>
+                <h2 class="section-title">Differential Diagnosis</h2>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-question-circle"></i> Major Depressive Disorder</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <p><strong>Key question:</strong> <em>"Any history of decreased need for sleep with increased energy?"</em> Screen carefully for past hypomania/mania before diagnosing unipolar depression.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-user-injured"></i> Borderline Personality Disorder</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <div class="compare-grid">
+                                <div class="compare-col bipolar">
+                                    <div class="compare-header">Bipolar</div>
+                                    <ul class="compare-list">
+                                        <li>Episodic pattern</li>
+                                        <li>Distinct episodes (days to weeks)</li>
+                                        <li>Decreased sleep <strong>without</strong> fatigue</li>
+                                        <li>Grandiosity possible</li>
+                                        <li>Family history of bipolar</li>
+                                    </ul>
+                                </div>
+                                <div class="compare-col other">
+                                    <div class="compare-header">Borderline</div>
+                                    <ul class="compare-list">
+                                        <li>Chronic instability</li>
+                                        <li>Mood shifts <strong>hours</strong></li>
+                                        <li>Usually absent sleep change</li>
+                                        <li>Identity disturbance</li>
+                                        <li>Trauma history common</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-bolt"></i> ADHD</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <div class="compare-grid">
+                                <div class="compare-col bipolar">
+                                    <div class="compare-header">Bipolar</div>
+                                    <ul class="compare-list">
+                                        <li>Episodic</li>
+                                        <li>Distinct mood episodes</li>
+                                        <li>Decreased sleep</li>
+                                        <li>Grandiosity present</li>
+                                        <li>Hypersexuality</li>
+                                    </ul>
+                                </div>
+                                <div class="compare-col other">
+                                    <div class="compare-header">ADHD</div>
+                                    <ul class="compare-list">
+                                        <li>Lifelong, baseline</li>
+                                        <li>No distinct episodes</li>
+                                        <li>Usually tired</li>
+                                        <li>No grandiosity</li>
+                                        <li>Rare hypersexuality</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-pills"></i> Substance-Induced Mood Disorder</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <p>Especially consider: <strong>Cocaine, Amphetamines, Steroids, Cannabis.</strong> Rule out substance use before confirming primary bipolar diagnosis.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-brain"></i> Schizoaffective Disorder</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <p>Psychosis <strong>persists outside</strong> mood episodes. In bipolar disorder, psychosis is mood-congruent and occurs only during mood episodes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="investigations">
+            <div class="section-header">
+                <div class="section-icon" style="background: #3182ce;"><i class="fas fa-vial"></i></div>
+                <h2 class="section-title">Investigations</h2>
+            </div>
+            <p><strong>No diagnostic biomarker.</strong> Baseline workup is essential before starting pharmacotherapy:</p>
+            <div class="drug-grid">
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-flask"></i> Laboratory <span class="drug-badge badge-blue">Essential</span></div>
+                    <ul class="drug-list">
+                        <li>CBC</li>
+                        <li>LFTs (Liver Function)</li>
+                        <li>RFTs (Renal Function)</li>
+                        <li>Thyroid function (TSH, T3, T4)</li>
+                        <li>Glucose / HbA1c</li>
+                        <li>Lipid profile</li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-weight"></i> Physical <span class="drug-badge badge-green">Baseline</span></div>
+                    <ul class="drug-list">
+                        <li>Weight / BMI</li>
+                        <li>Pregnancy test (if applicable)</li>
+                        <li>ECG (if antipsychotics/lithium planned)</li>
+                        <li>Baseline neurological exam</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="treatment">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--success);"><i class="fas fa-capsules"></i></div>
+                <h2 class="section-title">Treatment Principles</h2>
+            </div>
+            <div class="success-box">
+                <div class="box-title" style="color: var(--success);">Goals of Treatment</div>
+                <ul>
+                    <li>Acute stabilization</li>
+                    <li>Prevent relapse</li>
+                    <li>Functional recovery</li>
+                    <li>Reduce suicide risk</li>
+                </ul>
+            </div>
+            <h3><i class="fas fa-fire"></i> Acute Mania</h3>
+            <div class="drug-grid">
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-crown"></i> Lithium <span class="drug-badge badge-gold">Gold Standard</span></div>
+                    <ul class="drug-list">
+                        <li>Excellent for <strong>classic euphoric mania</strong></li>
+                        <li>Superior <strong>suicide prevention</strong></li>
+                        <li>Best for <strong>maintenance</strong></li>
+                        <li>Less effective in mixed/rapid cycling</li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-bolt"></i> Valproate <span class="drug-badge badge-blue">Rapid</span></div>
+                    <ul class="drug-list">
+                        <li>Useful for <strong>acute mania</strong></li>
+                        <li>Effective in <strong>mixed states</strong></li>
+                        <li>Good for <strong>rapid cycling</strong></li>
+                        <li>Helps with <strong>aggression/agitation</strong></li>
+                        <li>Often faster than lithium</li>
+                        <li><strong class="drug-badge badge-red">Avoid in pregnancy</strong></li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-shield-alt"></i> Carbamazepine <span class="drug-badge badge-green">Refractory</span></div>
+                    <ul class="drug-list">
+                        <li>Useful in mania</li>
+                        <li>Some refractory cases</li>
+                        <li>Problem: <strong>drug interactions</strong> (enzyme induction)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <div class="box-title" style="color: var(--primary);">Second-Generation Antipsychotics (SGAs)</div>
+                <p>Olanzapine, Quetiapine, Risperidone, Aripiprazole, Ziprasidone, Asenapine — <strong>very effective</strong> for acute mania.</p>
+                <p><strong>Severe mania:</strong> Mood stabilizer + antipsychotic (e.g., Lithium + Olanzapine, Valproate + Risperidone)</p>
+                <p><strong>Agitation:</strong> Short-term Lorazepam / Clonazepam</p>
+            </div>
+            <h3><i class="fas fa-cloud-rain"></i> Bipolar Depression</h3>
+            <p class="warning-box" style="margin: 1rem 0;"><strong>Much harder to treat than mania.</strong></p>
+            <div class="drug-grid">
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-star"></i> Quetiapine <span class="drug-badge badge-gold">Strong Evidence</span></div>
+                    <ul class="drug-list">
+                        <li>Strong evidence for bipolar depression</li>
+                        <li>Also effective for mania and maintenance</li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-leaf"></i> Lurasidone <span class="drug-badge badge-green">Low Metabolic</span></div>
+                    <ul class="drug-list">
+                        <li>Good option</li>
+                        <li><strong>Less metabolic burden</strong></li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-shield-alt"></i> Lamotrigine <span class="drug-badge badge-blue">Prevention</span></div>
+                    <ul class="drug-list">
+                        <li>Excellent for <strong>bipolar depression prevention</strong></li>
+                        <li>Excellent for <strong>maintenance</strong></li>
+                        <li><strong>Weak for acute mania</strong></li>
+                        <li><strong class="drug-badge badge-red">Slow titration required (SJS risk)</strong></li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-heart"></i> Lithium <span class="drug-badge badge-gold">Anti-suicidal</span></div>
+                    <ul class="drug-list">
+                        <li>Some antidepressant effect</li>
+                        <li><strong>Anti-suicidal benefit</strong></li>
+                    </ul>
+                </div>
+                <div class="drug-card">
+                    <div class="drug-name"><i class="fas fa-pills"></i> Olanzapine/Fluoxetine <span class="drug-badge badge-red">Metabolic Risk</span></div>
+                    <ul class="drug-list">
+                        <li>Effective combination</li>
+                        <li><strong>Metabolically problematic</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="warning-box">
+                <div class="box-title" style="color: var(--accent);"><i class="fas fa-exclamation-triangle"></i> Antidepressants in Bipolar — Controversial</div>
+                <p><strong>Risks:</strong> Manic switch, rapid cycling, mixed states. <strong>Avoid antidepressant monotherapy in Bipolar I.</strong></p>
+                <p>If used: <strong>Always combine with mood stabilizer.</strong></p>
+                <ul>
+                    <li><strong>Relatively safer:</strong> SSRIs, Bupropion</li>
+                    <li><strong>Higher switch risk:</strong> TCAs, Venlafaxine</li>
+                </ul>
+            </div>
+            <h3><i class="fas fa-infinity"></i> Maintenance Treatment</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Agent</th><th>Best For</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Lithium</strong></td><td>Gold standard — relapse prevention & suicide reduction</td></tr>
+                        <tr><td><strong>Lamotrigine</strong></td><td>Best for <strong>depressive relapse prevention</strong></td></tr>
+                        <tr><td><strong>Valproate</strong></td><td>Useful for <strong>recurrent mania</strong></td></tr>
+                        <tr><td><strong>Quetiapine</strong></td><td>SGA approved for maintenance</td></tr>
+                        <tr><td><strong>Olanzapine</strong></td><td>SGA approved for maintenance</td></tr>
+                        <tr><td><strong>Aripiprazole</strong></td><td>SGA approved for maintenance</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3><i class="fas fa-user-md"></i> How Experts Choose Mood Stabilizers</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Clinical Scenario</th><th>Preferred Agent</th></tr></thead>
+                    <tbody>
+                        <tr><td>Classic euphoric mania</td><td><strong>Lithium</strong></td></tr>
+                        <tr><td>Suicidal patient</td><td><strong>Lithium</strong></td></tr>
+                        <tr><td>Rapid cycling</td><td><strong>Valproate</strong></td></tr>
+                        <tr><td>Mixed features</td><td><strong>Valproate</strong></td></tr>
+                        <tr><td>Bipolar depression predominant</td><td><strong>Lamotrigine</strong></td></tr>
+                        <tr><td>Obese / metabolic syndrome</td><td><strong>Avoid olanzapine</strong></td></tr>
+                        <tr><td>Poor adherence</td><td><strong>Depot antipsychotic</strong></td></tr>
+                        <tr><td>Pregnancy planning</td><td><strong>Avoid valproate</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3><i class="fas fa-flask"></i> Lithium — Important Teaching</h3>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-cogs"></i> Mechanism</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>Second messenger modulation</li>
+                                <li>Neuroprotection</li>
+                                <li>Circadian stabilization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-exclamation-triangle"></i> Toxicity Levels</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <div class="drug-grid">
+                                <div class="drug-card">
+                                    <div class="drug-name"><span class="drug-badge badge-green">Mild</span></div>
+                                    <ul class="drug-list"><li>Tremor</li><li>GI upset</li></ul>
+                                </div>
+                                <div class="drug-card">
+                                    <div class="drug-name"><span class="drug-badge badge-gold">Moderate</span></div>
+                                    <ul class="drug-list"><li>Ataxia</li><li>Dysarthria</li><li>Confusion</li></ul>
+                                </div>
+                                <div class="drug-card">
+                                    <div class="drug-name"><span class="drug-badge badge-red">Severe</span></div>
+                                    <ul class="drug-list"><li>Seizures</li><li>Renal failure</li><li>Coma</li></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-pills"></i> Drug Interactions (Increase Lithium)</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li><strong>NSAIDs</strong></li>
+                                <li><strong>ACE inhibitors</strong></li>
+                                <li><strong>Thiazide diuretics</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-clipboard-check"></i> Monitoring</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>Lithium levels (therapeutic range: acute higher, maintenance lower)</li>
+                                <li>Renal function</li>
+                                <li>Thyroid function</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3><i class="fas fa-brain"></i> Antipsychotic Metabolic Risk</h3>
+            <div class="compare-grid">
+                <div class="compare-col other">
+                    <div class="compare-header" style="color: var(--accent); border-color: var(--accent);"><i class="fas fa-arrow-up"></i> High Risk</div>
+                    <ul class="compare-list">
+                        <li>Olanzapine</li>
+                        <li>Clozapine</li>
+                    </ul>
+                </div>
+                <div class="compare-col bipolar">
+                    <div class="compare-header"><i class="fas fa-arrow-down"></i> Lower Burden</div>
+                    <ul class="compare-list">
+                        <li>Lurasidone</li>
+                        <li>Ziprasidone</li>
+                        <li>Aripiprazole</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="nonpharma">
+            <div class="section-header">
+                <div class="section-icon" style="background: #6b46c1;"><i class="fas fa-hands-helping"></i></div>
+                <h2 class="section-title">Psychotherapy & Adjunctive Care</h2>
+            </div>
+            <div class="pearl-grid">
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-graduation-cap"></i></div><div class="pearl-title">Psychoeducation</div><div class="pearl-text">Essential foundation for all patients and families</div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-comments"></i></div><div class="pearl-title">CBT</div><div class="pearl-text">Cognitive Behavioral Therapy for mood monitoring and coping</div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-home"></i></div><div class="pearl-title">Family-Focused Therapy</div><div class="pearl-text">Involving family in treatment and relapse prevention</div></div>
+                <div class="pearl-card"><div class="pearl-number"><i class="fas fa-clock"></i></div><div class="pearl-title">IPSRT</div><div class="pearl-text">Interpersonal and Social Rhythm Therapy — stabilizing daily routines</div></div>
+            </div>
+            <div class="highlight-box">
+                <div class="box-title" style="color: var(--primary);"><i class="fas fa-bed"></i> Sleep & Circadian Rhythm</div>
+                <p><strong>Very important clinically.</strong> Sleep deprivation can trigger mania. Treatment emphasizes:</p>
+                <ul>
+                    <li>Regular sleep-wake schedule</li>
+                    <li>Avoid night shifts if possible</li>
+                    <li>Minimize circadian disruption</li>
+                </ul>
+            </div>
+            <div class="success-box">
+                <div class="box-title" style="color: var(--success);"><i class="fas fa-bolt"></i> Electroconvulsive Therapy (ECT)</div>
+                <p>Highly effective for:</p>
+                <ul>
+                    <li>Severe mania</li>
+                    <li>Catatonia</li>
+                    <li>Psychotic depression</li>
+                    <li>Suicidality</li>
+                    <li>Pregnancy when medications problematic</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section-card" id="special">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--warning);"><i class="fas fa-users"></i></div>
+                <h2 class="section-title">Special Populations</h2>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-baby"></i> Pregnancy Considerations</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <div class="warning-box">
+                                <p><strong>Avoid if possible:</strong> Valproate, Carbamazepine</p>
+                                <p><strong>Lithium:</strong> Possible congenital cardiac risk but sometimes continued after risk-benefit analysis</p>
+                                <p><strong>Safer options:</strong> Lamotrigine, some SGAs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-child"></i> Child & Adolescent Bipolar</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>More <strong>irritability</strong></li>
+                                <li>More <strong>mixed states</strong></li>
+                                <li>Comorbid <strong>ADHD</strong> common</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-user-clock"></i> Elderly</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>Need <strong>lower doses</strong></li>
+                                <li><strong>Careful monitoring</strong> required</li>
+                                <li>Rule out <strong>secondary causes</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3><i class="fas fa-heartbeat"></i> Medical Comorbidities</h3>
+            <p>Common comorbidities requiring integrated management:</p>
+            <div class="mnemonic-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                <div class="mnemonic-item" style="background: linear-gradient(135deg, var(--warning) 0%, #c05621 100%);"><span class="mnemonic-letter"><i class="fas fa-weight"></i></span><span class="mnemonic-text">Obesity</span></div>
+                <div class="mnemonic-item" style="background: linear-gradient(135deg, var(--accent) 0%, #c53030 100%);"><span class="mnemonic-letter"><i class="fas fa-tint"></i></span><span class="mnemonic-text">Diabetes</span></div>
+                <div class="mnemonic-item" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);"><span class="mnemonic-letter"><i class="fas fa-heart"></i></span><span class="mnemonic-text">Cardiovascular Disease</span></div>
+                <div class="mnemonic-item" style="background: linear-gradient(135deg, #6b46c1 0%, #553c9a 100%);"><span class="mnemonic-letter"><i class="fas fa-wine-bottle"></i></span><span class="mnemonic-text">Substance Use Disorder</span></div>
+            </div>
+        </section>
+
+        <section class="section-card" id="pearls">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--gold);"><i class="fas fa-gem"></i></div>
+                <h2 class="section-title">Important Clinical Pearls</h2>
+            </div>
+            <div class="pearl-grid">
+                <div class="pearl-card"><div class="pearl-number">1</div><div class="pearl-title">Most Present Depressed</div><div class="pearl-text">Most bipolar patients present depressed. Missing past hypomania is common.</div></div>
+                <div class="pearl-card"><div class="pearl-number">2</div><div class="pearl-title">Antidepressant Monotherapy Danger</div><div class="pearl-text">Can worsen illness, especially Bipolar I. Always screen before prescribing.</div></div>
+                <div class="pearl-card"><div class="pearl-number">3</div><div class="pearl-title">Sleep History is Critical</div><div class="pearl-text">"Have you ever needed very little sleep and still had high energy?" — Most diagnostically useful question.</div></div>
+                <div class="pearl-card"><div class="pearl-number">4</div><div class="pearl-title">Mixed States are Dangerous</div><div class="pearl-text">High suicide risk + agitation. Requires urgent attention and careful medication selection.</div></div>
+                <div class="pearl-card"><div class="pearl-number">5</div><div class="pearl-title">Lithium Reduces Suicide</div><div class="pearl-text">Very important board and real-world pearl. Unique among mood stabilizers.</div></div>
+            </div>
+        </section>
+
+        <section class="section-card" id="approach">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--primary);"><i class="fas fa-clipboard-list"></i></div>
+                <h2 class="section-title">Practical Approach to a New Patient</h2>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">1</div>
+                    <div>
+                        <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">Confirm Diagnosis</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Mania? Hypomania? Substance-induced? Rule out secondary causes.</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">2</div>
+                    <div>
+                        <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">Assess Risk</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Suicide risk, psychosis, aggression, need for admission.</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">3</div>
+                    <div>
+                        <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">Choose Acute Treatment</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light);"><strong>Mania:</strong> Mood stabilizer +/- antipsychotic. <strong>Bipolar depression:</strong> Quetiapine/lurasidone/lamotrigine/lithium.</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">4</div>
+                    <div>
+                        <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">Plan Long-term Maintenance</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Bipolar disorder usually requires long-term treatment. Prevent cycling and preserve functioning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="board">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--gold);"><i class="fas fa-star"></i></div>
+                <h2 class="section-title">Exam / Board High-Yield Points</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Topic</th><th>Key Pearl</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Lithium</strong></td><td>Anti-suicidal</td></tr>
+                        <tr><td><strong>Lamotrigine</strong></td><td>Bipolar depression prevention</td></tr>
+                        <tr><td><strong>Valproate</strong></td><td>Mixed states/rapid cycling</td></tr>
+                        <tr><td><strong>Mania + psychosis</strong></td><td>Antipsychotic needed</td></tr>
+                        <tr><td><strong>Antidepressants</strong></td><td>Avoid monotherapy</td></tr>
+                        <tr><td><strong>Sleep deprivation</strong></td><td>Mania trigger</td></tr>
+                        <tr><td><strong>Mixed features</strong></td><td>High suicide risk</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="gold-box">
+                <div class="box-title" style="color: var(--warning);">Simple Visual Framework</div>
+                <ul>
+                    <li><strong>Mania:</strong> "High energy + decreased sleep + impaired judgment"</li>
+                    <li><strong>Hypomania:</strong> "Mania without severe impairment"</li>
+                    <li><strong>Bipolar depression:</strong> "Often atypical, recurrent, and suicidal"</li>
+                    <li><strong>Maintenance:</strong> "Prevent cycling and preserve functioning"</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section-card" id="about">
+            <div class="section-header">
+                <div class="section-icon" style="background: var(--primary-light);"><i class="fas fa-user-md"></i></div>
+                <h2 class="section-title">About the Author</h2>
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <img src="https://i.ibb.co/j9C8315B/IMG-20230818-WA0026.jpg" alt="Dr. Hamid Fazal" style="width: 180px; height: 180px; border-radius: 16px; object-fit: cover; box-shadow: var(--shadow-lg); border: 3px solid var(--border);">
+                <div style="flex: 1; min-width: 250px;">
+                    <h3 style="margin-top: 0;">Dr. Hamid Fazal</h3>
+                    <p style="font-size: 0.95rem; color: var(--text-light);">MBBS, MD (USA), PGD (Nutrition)</p>
+                    <p>Expert in <strong>Metabolic Diseases, Aging & Mental Health</strong></p>
+                    <p style="font-size: 0.9rem; color: var(--text-light);">This comprehensive clinical review is designed for medical students, residents, and practicing clinicians preparing for board examinations or seeking a practical refresher on Bipolar Affective Disorder management.</p>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <span class="tag" style="background: var(--primary); color: white; padding: 0.3rem 0.8rem;">Psychiatry</span>
+                        <span class="tag" style="background: var(--success); color: white; padding: 0.3rem 0.8rem;">Metabolic Medicine</span>
+                        <span class="tag" style="background: var(--warning); color: white; padding: 0.3rem 0.8rem;">Clinical Education</span>
+                        <span class="tag" style="background: var(--accent); color: white; padding: 0.3rem 0.8rem;">Mental Health</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <h3><i class="fas fa-brain"></i> Bipolar Affective Disorder Clinical Review</h3>
+            <p>Authored by <strong>Dr. Hamid Fazal</strong> — MBBS, MD (USA), PGD (Nutrition)</p>
+            <p>Expert in Metabolic Diseases, Aging & Mental Health</p>
+            <div class="footer-links">
+                <a href="#overview"><i class="fas fa-arrow-up"></i> Back to Top</a>
+                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.5;">For educational purposes only. Not a substitute for professional medical advice.</p>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script>
+        const photos = [
+            { src: "https://i.ibb.co/j9C8315B/IMG-20230818-WA0026.jpg", caption: "Dr. Hamid Fazal — Professional Portrait" },
+            { src: "https://i.ibb.co/mC79mWZs/IMG-20260406-WA0012.jpg", caption: "Dr. Hamid Fazal — Clinical Consultation" },
+            { src: "https://i.ibb.co/dwMqd4jY/IMG-20260406-WA0013.jpg", caption: "Dr. Hamid Fazal — Patient Care" }
+        ];
+
+        function openLightbox(index) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            img.src = photos[index].src;
+            caption.textContent = photos[index].caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+            const scrollTop = document.getElementById('scrollTop');
+            if (winScroll > 300) { scrollTop.classList.add('visible'); }
+            else { scrollTop.classList.remove('visible'); }
+        });
+
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const body = item.querySelector('.accordion-body');
+            const isActive = header.classList.contains('active');
+            document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('active'));
+            document.querySelectorAll('.accordion-body').forEach(b => b.style.maxHeight = null);
+            if (!isActive) {
+                header.classList.add('active');
+                body.style.maxHeight = body.scrollHeight + 'px';
+            }
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'var(--primary)';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '1rem';
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+    </script>
+
+</body>
+</html>
